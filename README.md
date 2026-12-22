@@ -118,6 +118,21 @@ curl -s -X POST https://fireflyai.xyz/api/call/get_insider_trades \
 
 Current numbers, as JSON: <https://fireflyai.xyz/api/billing/config>. Plans: <https://fireflyai.xyz/en.html>.
 
+## Pay per call with x402 (no account, no key)
+
+Agents that hold USDC on Base can buy single calls over [x402](https://www.x402.org/): no signup, no API key, no subscription.
+
+- `POST https://fireflyai.xyz/x402/<tool>` with the tool arguments as JSON. Without a payment the answer is HTTP 402 with the price and payment details; retry with the `X-PAYMENT` header and you get the data.
+- $0.005 per call for the base tools, $0.04 for the Pro data tools (insider trades, 13F, analyst ratings, earnings calendar, screener and so on).
+- You are not charged when the tool fails.
+- Machine-readable listing: <https://fireflyai.xyz/.well-known/x402> and <https://fireflyai.xyz/openapi.json>. Also indexed on [x402scan](https://www.x402scan.com/server/fireflyai.xyz).
+
+```bash
+curl -i -X POST https://fireflyai.xyz/x402/get_yield_curve \
+  -H 'content-type: application/json' -d '{}'
+# HTTP/1.1 402 Payment Required  -> accepts: exact, USDC on Base, 0.005
+```
+
 ## Single-purpose REST APIs on RapidAPI
 
 If you only need one dataset and prefer RapidAPI billing, the same data is published there as separate APIs, each with a free tier:

@@ -163,3 +163,13 @@ SEC EDGAR, US Treasury, CFTC, FRED, the Federal Reserve Bank of New York, BLS an
 This repository holds the documentation and connection examples for the hosted Firefly server. The server itself runs at <https://fireflyai.xyz>; there is nothing to build or deploy. It is also listed in the official MCP registry as `xyz.fireflyai/firefly`.
 
 Questions or problems: open an issue here.
+
+## Other tools by Firefly (Apify Store)
+
+Small data tools that run on Apify, no proxies needed:
+
+- [Website Contact Scraper](https://apify.com/fireflyai/website-contact-scraper) — emails, phones and social links from a list of websites
+- [ATS Jobs Scraper](https://apify.com/fireflyai/ats-jobs-scraper) — jobs from Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee
+- [Remote Jobs Scraper](https://apify.com/fireflyai/remote-jobs-aggregator) — six remote job boards merged and de-duplicated
+- [Startup Funding Leads from SEC Form D](https://apify.com/fireflyai/startup-funding-leads-sec-form-d) — new private fundraises as sales leads
+- [Bulk Domain Availability Checker](https://apify.com/fireflyai/bulk-domain-availability-checker) — RDAP + DNS check for many domains
